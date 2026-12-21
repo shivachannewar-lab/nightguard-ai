@@ -1,111 +1,90 @@
 {
   "protocol": "omega-project-capabilities/v0",
   "metadata": {
-    "source": "omega init",
+    "source": "nightguard-ai",
     "agentId": "nightguard-ai",
-    "note": "Generated declarations for the capabilities this spec references. The tools are STUBS: they return a receipt marked stubbed/replaceBeforeProduction, never real work. Implement them in tools.ts (the SDK path, `pnpm start`) and delete the matching entry here before release."
+    "note": "Local tools implemented in tools.ts and registered by quickstart.ts. No external services are connected."
   },
   "tools": [
     {
       "name": "approval_request",
-      "description": "Create a reviewable approval request before external action.",
+      "description": "Create a local human-review request. Does not approve or execute actions.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Approval Request",
-        "readOnly": false,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "high",
-        "approval": {
-          "mode": "always",
-          "reason": "Generated approval or handoff tool stub must be reviewed before external action."
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "action": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
         },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "approval_required"
+        "required": [
+          "title",
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "search_docs",
-      "description": "Search reviewed documentation.",
+      "description": "Search Markdown and text files inside the local docs folder.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Search Docs",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          }
         },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "create_ticket",
-      "description": "Draft or create a support ticket after approval policy is satisfied.",
+      "description": "Create a local support-ticket draft without external submission.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Create Ticket",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 2000
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
         },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
+        "required": [
+          "title",
+          "description",
+          "priority"
+        ],
+        "additionalProperties": false
       }
     }
   ],

@@ -25,6 +25,21 @@ const CHECKS = [
     args: ["--check", "agents/quality-agent.mjs"]
   },
   {
+    name: "Dependency Agent Syntax",
+    command: "node",
+    args: ["--check", "agents/dependency-agent.mjs"]
+  },
+  {
+    name: "Security Agent Syntax",
+    command: "node",
+    args: ["--check", "agents/security-agent.mjs"]
+  },
+  {
+    name: "Night Manager Syntax",
+    command: "node",
+    args: ["--check", "agents/night-manager.mjs"]
+  },
+  {
     name: "Omega Agent Validation",
     command: "omega",
     args: ["validate", "--spec", "omega.agent.json"]
