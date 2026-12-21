@@ -33,22 +33,22 @@ const CHECKS = [
 
 function runCheck(check) {
   return new Promise(resolve => {
-    const process = spawn(check.command, check.args, {
+    const child = spawn(check.command, check.args, {
       cwd: process.cwd(),
       stdio: ["ignore", "pipe", "pipe"]
     });
 
     let output = "";
 
-    process.stdout.on("data", data => {
+    child.stdout.on("data", data => {
       output += data.toString();
     });
 
-    process.stderr.on("data", data => {
+    child.stderr.on("data", data => {
       output += data.toString();
     });
 
-    process.on("error", error => {
+    child.on("error", error => {
       resolve({
         name: check.name,
         status: "ERROR",
@@ -56,7 +56,7 @@ function runCheck(check) {
       });
     });
 
-    process.on("close", code => {
+    child.on("close", code => {
       resolve({
         name: check.name,
         status: code === 0 ? "PASS" : "FAIL",

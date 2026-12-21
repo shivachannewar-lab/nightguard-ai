@@ -15,3 +15,9 @@ dist/
 # Dependencies and generated files
 npm-debug.log*
 .DS_Store
+
+# Generated NIGHTGUARD AI reports
+nightguard-report.json
+fix-proposals.json
+quality-report.json
+night-manager-report.json
