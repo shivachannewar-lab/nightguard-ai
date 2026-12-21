@@ -1,0 +1,588 @@
+{
+  "agent": "NIGHTGUARD_NIGHT_MANAGER_V1",
+  "mode": "COORDINATION_ONLY",
+  "generatedAt": "2026-12-21T10:31:53.368Z",
+  "totalAgents": 3,
+  "passed": 3,
+  "failed": 0,
+  "overallStatus": "PASS",
+  "sourceFilesAutomaticallyModified": false,
+  "humanApprovalRequiredForChanges": true,
+  "results": [
+    {
+      "name": "Code Detective V3",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "NIGHTGUARD AI — CODE DETECTIVE V3\nRead-only source inspection started.\n\nInspection completed.\n\nFiles scanned: 18\nFiles skipped: 0\nTotal findings: 27\n\nSEVERITY SUMMARY\nHIGH: 0\nMEDIUM: 0\nLOW: 0\nINFO: 27\n\nReport: nightguard-report.json\nSource files were not modified.\n"
+    },
+    {
+      "name": "Fix Agent V1",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "NIGHTGUARD AI — FIX AGENT V1\nProposal-only mode enabled.\n\nAnalysis completed.\nProposals: 27\nOutput: fix-proposals.json\nSource files modified: NO\n"
+    },
+    {
+      "name": "Quality Agent V1",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "NIGHTGUARD AI — QUALITY AGENT V1\nQuality inspection started.\n\nRunning: TypeScript Type Check\nResult: PASS \n\nRunning: Code Detective Syntax\nResult: PASS \n\nRunning: Fix Agent Syntax\nResult: PASS \n\nRunning: Quality Agent Syntax\nResult: PASS \n\nRunning: Omega Agent Validation\nResult: PASS \n\nQUALITY INSPECTION COMPLETED\nPassed: 5\nFailed: 0\nReport: quality-report.json\nSource files modified: NO\n"
+    }
+  ],
+  "reports": {
+    "Code Detective V3": {
+      "project": "nightguard-ai",
+      "scannedAt": "2026-12-21T10:31:35.922Z",
+      "mode": "READ_ONLY",
+      "scanner": "NIGHTGUARD_CODE_DETECTIVE_V3",
+      "filesScanned": 18,
+      "filesSkipped": 0,
+      "totalFindings": 27,
+      "severitySummary": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 27
+      },
+      "note": "Heuristic findings only. No vulnerability is confirmed automatically.",
+      "findings": [
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 7,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 8,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 53,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 54,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 55,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 56,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 53,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 54,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 59,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 64,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 67,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 109,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 110,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 111,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 112,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 113,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 71,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 72,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 77,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 82,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 106,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 107,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 108,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 109,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 110,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "quickstart.ts",
+          "line": 27,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        },
+        {
+          "file": "scripts/check-scaffold.ts",
+          "line": 26,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "confidence": "HEURISTIC",
+          "explanation": "Informational only; logging is not automatically a defect.",
+          "requiresHumanReview": true
+        }
+      ]
+    },
+    "Fix Agent V1": {
+      "agent": "NIGHTGUARD_FIX_AGENT_V1",
+      "mode": "PROPOSAL_ONLY",
+      "generatedAt": "2026-12-21T10:31:36.198Z",
+      "sourceFilesModified": false,
+      "totalProposals": 27,
+      "proposals": [
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 7,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 8,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 53,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 54,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 55,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/fix-agent.mjs",
+          "line": 56,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 53,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 54,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 59,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 64,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 67,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 109,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 110,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 111,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 112,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/night-manager.mjs",
+          "line": 113,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 71,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 72,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 77,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 82,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 106,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 107,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 108,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 109,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "agents/quality-agent.mjs",
+          "line": 110,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "quickstart.ts",
+          "line": 27,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        },
+        {
+          "file": "scripts/check-scaffold.ts",
+          "line": 26,
+          "issue": "Console logging",
+          "severity": "INFO",
+          "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+          "status": "PENDING_HUMAN_REVIEW",
+          "patchApplied": false
+        }
+      ]
+    },
+    "Quality Agent V1": {
+      "agent": "NIGHTGUARD_QUALITY_AGENT_V1",
+      "mode": "CHECK_ONLY",
+      "generatedAt": "2026-12-21T10:31:53.315Z",
+      "totalChecks": 5,
+      "passed": 5,
+      "failed": 0,
+      "overallStatus": "PASS",
+      "sourceFilesModified": false,
+      "results": [
+        {
+          "name": "TypeScript Type Check",
+          "status": "PASS",
+          "exitCode": 0,
+          "output": "npm notice run npx\nnpm notice run 'tsc' --noEmit\n"
+        },
+        {
+          "name": "Code Detective Syntax",
+          "status": "PASS",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "name": "Fix Agent Syntax",
+          "status": "PASS",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "name": "Quality Agent Syntax",
+          "status": "PASS",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "name": "Omega Agent Validation",
+          "status": "PASS",
+          "exitCode": 0,
+          "output": "npm notice run npx\nnpm notice run 'omega' validate --spec omega.agent.json\nAgentSpec valid: omega.agent.json\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,19 +1,244 @@
 {
   "project": "nightguard-ai",
-  "scannedAt": "2026-12-21T03:19:25.412Z",
+  "scannedAt": "2026-12-21T10:31:35.922Z",
   "mode": "READ_ONLY",
   "scanner": "NIGHTGUARD_CODE_DETECTIVE_V3",
-  "filesScanned": 13,
+  "filesScanned": 18,
   "filesSkipped": 0,
-  "totalFindings": 2,
+  "totalFindings": 27,
   "severitySummary": {
     "HIGH": 0,
     "MEDIUM": 0,
     "LOW": 0,
-    "INFO": 2
+    "INFO": 27
   },
   "note": "Heuristic findings only. No vulnerability is confirmed automatically.",
   "findings": [
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 7,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 8,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 53,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 54,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 55,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 56,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 53,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 54,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 59,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 64,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 67,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 109,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 110,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 111,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 112,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 113,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 71,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 72,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 77,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 82,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 106,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 107,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 108,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 109,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 110,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
     {
       "file": "quickstart.ts",
       "line": 27,
