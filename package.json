@@ -5,9 +5,9 @@
   "scripts": {
     "start": "tsx quickstart.ts",
     "typecheck": "tsc --noEmit",
-    "validate": "omega validate --spec omega.agent.json --json",
-    "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
-    "framework": "omega framework check .omega/framework/nightguard-ai/omega.framework.json --json",
+    "validate": "npx --yes @future-agi/omega validate --spec omega.agent.json --json",
+    "workflow": "npx --yes @future-agi/omega workflow run omega.workflow.json --input \"hello\" --json",
+    "framework": "npx --yes @future-agi/omega framework check .omega/framework/nightguard-ai/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "prepack": "npm run check:scaffold",
     "detective": "node scripts/code-detective.mjs"
