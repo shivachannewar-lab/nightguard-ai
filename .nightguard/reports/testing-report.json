@@ -1,0 +1,115 @@
+{
+  "runId": "664cc171-20e5-44cf-a55b-7d256b2040b6",
+  "createdAt": "2026-12-21T12:59:04.194Z",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "file": "agents/fix-agent.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "scripts/code-detective.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "src/nightguard/gemini-provider.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "src/nightguard/tools.mjs",
+      "pass": true,
+      "output": ""
+    },
+    {
+      "file": "fix-proposals.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "night-manager-report.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "nightguard-report.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.agent.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.blueprint.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.capabilities.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.eval.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.simulation.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "omega.workflow.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "package-lock.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "package.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "quality-report.json",
+      "pass": true,
+      "kind": "json-parse"
+    },
+    {
+      "file": "tsconfig.json",
+      "pass": true,
+      "kind": "json-parse"
+    }
+  ],
+  "note": "Syntax and JSON checks are not equivalent to functional integration tests."
+}

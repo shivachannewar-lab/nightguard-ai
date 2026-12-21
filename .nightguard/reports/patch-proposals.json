@@ -1,0 +1,6 @@
+{
+  "status": "not-generated",
+  "reason": "Gemini unavailable or did not return a valid proposal.",
+  "files": [],
+  "unifiedDiff": ""
+}

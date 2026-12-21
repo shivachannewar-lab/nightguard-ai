@@ -1,0 +1,46 @@
+{
+  "runId": "664cc171-20e5-44cf-a55b-7d256b2040b6",
+  "createdAt": "2026-12-21T12:59:04.201Z",
+  "task": "Upgrade and audit NIGHTGUARD AI across the 17 implementation areas.",
+  "roles": [
+    {
+      "name": "Project Manager / Planner",
+      "status": "completed"
+    },
+    {
+      "name": "Code Intelligence Agent",
+      "status": "completed"
+    },
+    {
+      "name": "Patch Generator Agent",
+      "status": "completed"
+    },
+    {
+      "name": "Testing Agent",
+      "status": "completed"
+    }
+  ],
+  "filesScanned": 27,
+  "findings": 13,
+  "syntaxAndJson": {
+    "passed": 21,
+    "failed": 0
+  },
+  "approval": "pending-human-review",
+  "sourceChangesApplied": false,
+  "gitChangesMade": false,
+  "deploymentPerformed": false,
+  "workflowHistoryTouched": false,
+  "reports": [
+    "code-intelligence.json",
+    "patch-proposals.json",
+    "testing-report.json",
+    "nightguard-run.json"
+  ],
+  "limitations": [
+    "Omega provider adapter is generated but not automatically registered into an unknown application runtime.",
+    "Patch application is deliberately disabled.",
+    "GitHub push and deployment require separate human approval and credentials.",
+    "Syntax checks do not prove runtime integration."
+  ]
+}

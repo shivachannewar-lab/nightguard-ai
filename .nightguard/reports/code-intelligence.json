@@ -1,0 +1,111 @@
+{
+  "runId": "664cc171-20e5-44cf-a55b-7d256b2040b6",
+  "createdAt": "2026-12-21T12:58:25.456Z",
+  "filesScanned": 27,
+  "findings": [
+    {
+      "id": "NG-1",
+      "file": "README.md",
+      "rule": "possible-hardcoded-secret",
+      "line": 87,
+      "evidence": "[REDACTED]",
+      "severity": "high"
+    },
+    {
+      "id": "NG-2",
+      "file": "agents/night-manager.mjs",
+      "rule": "process-execution-review",
+      "line": 2,
+      "evidence": "import { spawn } from \"node:child_process\";",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-3",
+      "file": "agents/quality-agent.mjs",
+      "rule": "process-execution-review",
+      "line": 2,
+      "evidence": "import { spawn } from \"node:child_process\";",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-4",
+      "file": "scripts/code-detective.mjs",
+      "rule": "unfinished-work-marker",
+      "line": 41,
+      "evidence": "    pattern: /\\bTODO\\b|\\bFIXME\\b/,",
+      "severity": "low"
+    },
+    {
+      "id": "NG-5",
+      "file": "scripts/nightguard-suite.mjs",
+      "rule": "process-execution-review",
+      "line": 4,
+      "evidence": "import { execFileSync } from \"node:child_process\";",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-6",
+      "file": "scripts/nightguard-suite.mjs",
+      "rule": "process-execution-review",
+      "line": 36,
+      "evidence": "      [\"process-execution\",/child_process|execSync|spawnSync/g],",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-7",
+      "file": "scripts/nightguard-suite.mjs",
+      "rule": "unfinished-work-marker",
+      "line": 37,
+      "evidence": "      [\"unfinished-work\",/TODO|FIXME|REPLACE_BEFORE_PRODUCTION/g],",
+      "severity": "low"
+    },
+    {
+      "id": "NG-8",
+      "file": "scripts/nightguard-suite.mjs",
+      "rule": "process-execution-review",
+      "line": 93,
+      "evidence": "      execFileSync(process.execPath,[\"--check\",f],{stdio:\"pipe\"});",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-9",
+      "file": "scripts/nightguard-upgrade.mjs",
+      "rule": "process-execution-review",
+      "line": 11,
+      "evidence": "import { execFileSync } from \"node:child_process\";",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-10",
+      "file": "scripts/nightguard-upgrade.mjs",
+      "rule": "process-execution-review",
+      "line": 113,
+      "evidence": "    const output = execFileSync(command, args, {",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-11",
+      "file": "scripts/nightguard-upgrade.mjs",
+      "rule": "process-execution-review",
+      "line": 134,
+      "evidence": "      if (/child_process|execSync|execFileSync|spawnSync/.test(line))",
+      "severity": "medium"
+    },
+    {
+      "id": "NG-12",
+      "file": "scripts/nightguard-upgrade.mjs",
+      "rule": "unfinished-work-marker",
+      "line": 136,
+      "evidence": "      if (/TODO|FIXME|REPLACE_BEFORE_PRODUCTION/i.test(line))",
+      "severity": "low"
+    },
+    {
+      "id": "NG-13",
+      "file": "tools.ts",
+      "rule": "permissive-object-schema",
+      "line": 4,
+      "evidence": "  additionalProperties: true,",
+      "severity": "medium"
+    }
+  ]
+}
