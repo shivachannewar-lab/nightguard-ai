@@ -1,0 +1,252 @@
+{
+  "agent": "NIGHTGUARD_FIX_AGENT_V1",
+  "mode": "PROPOSAL_ONLY",
+  "generatedAt": "2026-12-21T10:31:36.198Z",
+  "sourceFilesModified": false,
+  "totalProposals": 27,
+  "proposals": [
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 7,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 8,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 53,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 54,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 55,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/fix-agent.mjs",
+      "line": 56,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 53,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 54,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 59,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 64,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 67,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 109,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 110,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 111,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 112,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/night-manager.mjs",
+      "line": 113,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 71,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 72,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 77,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 82,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 106,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 107,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 108,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 109,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "agents/quality-agent.mjs",
+      "line": 110,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "quickstart.ts",
+      "line": 27,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    },
+    {
+      "file": "scripts/check-scaffold.ts",
+      "line": 26,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "recommendation": "No fix recommended. Console logging may be useful for diagnostics.",
+      "status": "PENDING_HUMAN_REVIEW",
+      "patchApplied": false
+    }
+  ]
+}

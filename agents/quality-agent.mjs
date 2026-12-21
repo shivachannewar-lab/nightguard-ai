@@ -41,8 +41,8 @@ const CHECKS = [
   },
   {
     name: "Omega Agent Validation",
-    command: "omega",
-    args: ["validate", "--spec", "omega.agent.json"]
+    command: "npx",
+    args: ["--yes", "@future-agi/omega", "validate", "--spec", "omega.agent.json"]
   }
 ];
 
