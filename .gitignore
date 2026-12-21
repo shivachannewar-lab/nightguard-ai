@@ -1,0 +1,17 @@
+.omega/*
+!.omega/first-run.json
+!.omega/first-run-evidence.json
+!.omega/framework/
+node_modules/
+dist/
+.env
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and generated files
+npm-debug.log*
+.DS_Store
