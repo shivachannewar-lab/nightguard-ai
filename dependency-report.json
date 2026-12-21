@@ -1,0 +1,33 @@
+{
+  "agent": "NIGHTGUARD_DEPENDENCY_AGENT_V1",
+  "mode": "READ_ONLY",
+  "generatedAt": "2026-12-21T12:01:37.590Z",
+  "packageFileFound": true,
+  "lockFileFound": true,
+  "audit": {
+    "status": "COMPLETED",
+    "exitCode": 0,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "detailsAvailable": true
+  },
+  "outdated": {
+    "status": "COMPLETED",
+    "exitCode": 1,
+    "packageCount": 3,
+    "packages": [
+      "@future-agi/omega-core",
+      "@types/node",
+      "typescript"
+    ]
+  },
+  "changesApplied": false,
+  "automaticUpdatesEnabled": false,
+  "humanApprovalRequired": true
+}

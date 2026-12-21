@@ -1,0 +1,17 @@
+{
+  "agent": "NIGHTGUARD_SECURITY_AGENT_V1",
+  "mode": "READ_ONLY",
+  "generatedAt": "2026-12-21T11:59:39.274Z",
+  "filesScanned": 23,
+  "filesSkipped": 4,
+  "totalFindings": 0,
+  "severitySummary": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "findings": [],
+  "sourceFilesModified": false,
+  "automaticFixesEnabled": false,
+  "humanReviewRequired": false
+}
