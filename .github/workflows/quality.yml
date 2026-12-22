@@ -36,3 +36,13 @@ jobs:
 
       - name: Validate Omega workflow
         run: npx --yes @future-agi/omega@1.9.0 workflow validate omega.workflow.json --json
+
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=shivachannewar-lab_nightguard-ai
+            -Dsonar.organization=shivachannewar-lab
+            -Dsonar.qualitygate.wait=true
