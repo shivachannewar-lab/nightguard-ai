@@ -221,6 +221,22 @@ async function executeQueue(state) {
     JSON.stringify(report, null, 2)
   );
 
+  console.log("Generating Morning Intelligence Report...");
+
+  await new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      ["scripts/morning-report.mjs"],
+      { cwd: process.cwd(), stdio: "inherit" }
+    );
+
+    child.on("error", reject);
+    child.on("close", code => {
+      if (code === 0) resolve();
+      else reject(new Error("Morning report failed: " + code));
+    });
+  });
+
   console.log("\nNIGHT MANAGER V2 COMPLETED");
   console.log("Completed:", state.tasks.filter(t => t.status === "COMPLETED").length);
   console.log("Failed:", state.tasks.filter(t => t.status === "FAILED").length);
