@@ -2,7 +2,7 @@ name: Nightguard AI Quality Gate
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/nightguard-agent-suite]
   pull_request:
     branches: [main]
   workflow_dispatch:
