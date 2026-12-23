@@ -4,6 +4,7 @@ import { homedir } from "node:os";
 import agentJson from "./omega.agent.json" with { type: "json" };
 import { scaffoldTools } from "./tools.js";
 import { scaffoldSkills } from "./skills.js";
+import { approvalGuardrail } from "./guardrails.js";
 
 const agent = agentJson as AgentSpec;
 const geminiKey = readFileSync(`${homedir()}/.config/nightguard/gemini.key`, "utf8").trim();
@@ -21,27 +22,7 @@ const skills = new SkillRegistry();
 for (const skill of scaffoldSkills) {
   skills.register(skill);
 }
-const approvalGuardrail: GuardrailCheck = {
-  id: "approval-for-external-actions",
-  stages: ["tool_call"],
-  check: ({ tool }) => {
-    const allowedLocalTools = new Set([
-      "approval_request",
-      "search_docs",
-      "create_ticket"
-    ]);
 
-    if (tool?.name && allowedLocalTools.has(tool.name)) {
-      return { action: "pass" };
-    }
-
-    return {
-      action: "block",
-      reason: `Unapproved tool call: ${tool?.name ?? "unknown"}`,
-      message: "This tool is not enabled. Obtain human review before enabling external actions."
-    };
-  }
-};
 
 const runtime = new OmegaRuntime({
   providers,
