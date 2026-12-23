@@ -36,3 +36,8 @@ jobs:
 
       - name: Validate Omega workflow
         run: npx --yes @future-agi/omega@1.9.0 workflow validate omega.workflow.json --json
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
