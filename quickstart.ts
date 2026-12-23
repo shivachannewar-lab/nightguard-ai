@@ -1,10 +1,16 @@
-import { EchoModelProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
+import { ChatCompletionsCompatibleProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import agentJson from "./omega.agent.json" with { type: "json" };
 import { scaffoldTools } from "./tools.js";
 import { scaffoldSkills } from "./skills.js";
 
 const agent = agentJson as AgentSpec;
-const providers = new ProviderRegistry().register(new EchoModelProvider());
+const geminiKey = readFileSync(`${homedir()}/.config/nightguard/gemini.key`, "utf8").trim();
+if (!geminiKey) throw new Error("Gemini API key is missing.");
+const providers = new ProviderRegistry().register(
+  new ChatCompletionsCompatibleProvider({ id: "gemini", model: "gemini-3.5-flash-lite", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: geminiKey })
+);
 const tools = new ToolRegistry();
 for (const tool of scaffoldTools) {
   tools.register(tool);
@@ -18,7 +24,7 @@ for (const skill of scaffoldSkills) {
 const runtime = new OmegaRuntime({ providers, tools, skills });
 
 const output = await runtime.run(agent, {
-  input: "hello from nightguard-ai",
+  input: "Reply with exactly NIGHTGUARD_GEMINI_LIVE_OK",
   sessionId: "init-session",
   userId: "local-user",
   workspaceId: "local-workspace"
