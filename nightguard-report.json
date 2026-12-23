@@ -1,16 +1,16 @@
 {
   "project": "nightguard-ai",
-  "scannedAt": "2026-12-21T10:31:35.922Z",
+  "scannedAt": "2026-12-23T08:38:55.638Z",
   "mode": "READ_ONLY",
   "scanner": "NIGHTGUARD_CODE_DETECTIVE_V3",
-  "filesScanned": 18,
+  "filesScanned": 24,
   "filesSkipped": 0,
-  "totalFindings": 27,
+  "totalFindings": 42,
   "severitySummary": {
     "HIGH": 0,
     "MEDIUM": 0,
     "LOW": 0,
-    "INFO": 27
+    "INFO": 42
   },
   "note": "Heuristic findings only. No vulnerability is confirmed automatically.",
   "findings": [
@@ -251,6 +251,141 @@
     {
       "file": "scripts/check-scaffold.ts",
       "line": 26,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-four-agents.mjs",
+      "line": 60,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-four-agents.mjs",
+      "line": 271,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-four-agents.mjs",
+      "line": 304,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-four-agents.mjs",
+      "line": 305,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-four-agents.mjs",
+      "line": 306,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "line": 37,
+      "issue": "Unresolved development marker",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Check whether this task still needs attention.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "line": 55,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "line": 59,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "line": 115,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-suite.mjs",
+      "line": 116,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "line": 37,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "line": 136,
+      "issue": "Unresolved development marker",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Check whether this task still needs attention.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "line": 415,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "line": 416,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/nightguard-upgrade.mjs",
+      "line": 430,
       "issue": "Console logging",
       "severity": "INFO",
       "confidence": "HEURISTIC",

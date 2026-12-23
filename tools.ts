@@ -1,128 +1,191 @@
-import { jsonObjectSchema, tool, type JsonObject } from "@future-agi/omega-core";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import type { JsonObject } from "@future-agi/omega-core";
+import { tool } from "@future-agi/omega-core/framework";
 
-const scaffoldToolInput = jsonObjectSchema({}, {
-  additionalProperties: true,
-  description: "Scaffolded tool input. Replace with a stricter schema before production."
-});
+const root = process.cwd();
+const base = path.join(root, ".nightguard");
 
-export const scaffoldTools = [
+function saveRecord(folder: string, data: Record<string, unknown>) {
+  const dir = path.join(base, folder);
+  fs.mkdirSync(dir, { recursive: true });
+
+  const id = crypto.randomUUID();
+  const file = path.join(dir, `${id}.json`);
+
+  // "wx" prevents accidental overwrites.
+  fs.writeFileSync(file, JSON.stringify({ id, ...data }, null, 2) + "\n", {
+    encoding: "utf8",
+    flag: "wx"
+  });
+
+  return {
+    id,
+    file: path.relative(root, file)
+  };
+}
+
+function searchReviewedDocs(query: string) {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const allowedFiles = ["README.md", "AGENTS.md"];
+  const results: Array<{ file: string; line: number; text: string }> = [];
+
+  function scan(file: string) {
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return;
+
+    const relative = path.relative(root, file);
+    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+
+    lines.forEach((text, index) => {
+      if (
+        terms.some(term => text.toLowerCase().includes(term)) &&
+        results.length < 50
+      ) {
+        results.push({ file: relative, line: index + 1, text: text.slice(0, 500) });
+      }
+    });
+  }
+
+  for (const name of allowedFiles) {
+    scan(path.join(root, name));
+  }
+
+  const docsDir = path.join(root, "docs");
+  if (fs.existsSync(docsDir)) {
+    function visit(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name.startsWith(".")) continue;
+        const full = path.join(dir, entry.name);
+
+        if (entry.isDirectory()) visit(full);
+        else if (/\.(md|txt)$/i.test(entry.name)) scan(full);
+        if (results.length >= 50) return;
+      }
+    }
+    visit(docsDir);
+  }
+
+  return results;
+}
+
+export const nightguardTools = [
   tool({
     name: "approval_request",
-    description: "Create a reviewable approval request before external action.",
-    inputSchema: scaffoldToolInput,
+    description: "Create a local pending approval request. This does not approve or execute the requested action.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", minLength: 1, maxLength: 300 },
+        reason: { type: "string", minLength: 1, maxLength: 1000 }
+      },
+      required: ["action", "reason"],
+      additionalProperties: false
+    } as JsonObject,
     annotations: {
-      title: "Approval Request",
+      title: "Create Approval Request",
       readOnly: false,
       destructive: false,
-      idempotent: true,
-      risk: "high",
-      approval: {
-        mode: "always",
-        reason: "Generated approval or handoff tool stub must be reviewed before external action."
-      },
-      evidence: {
-        required: true,
-        kinds: ["argument_keys", "content_preview"],
-        maxPreviewChars: 1200
-      },
-      provenance: {
-        kind: "local",
-        source: "omega init"
-      }
+      idempotent: false,
+      risk: "low",
+      approval: { mode: "never", reason: "Creates only a local pending request." },
+      provenance: { kind: "local", source: "nightguard-local-tools" }
     },
-    async execute(input, context) {
-      await context.learn({
-        kind: "tool_success",
-        content: "approval_request scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
-        confidence: 0.7,
-        source: "approval_request",
-        tags: ["omega-init", "tool-stub", "approval_request"]
+    async execute(input) {
+      const action = String(input.action ?? "").trim();
+      const reason = String(input.reason ?? "").trim();
+      if (!action || !reason) throw new Error("Action and reason are required.");
+
+      const record = saveRecord("approvals", {
+        action,
+        reason,
+        status: "pending",
+        createdAt: new Date().toISOString(),
+        approvedAt: null
       });
-      return scaffoldToolResult("approval_request", input, "approval_required");
+
+      return { status: "pending", ...record };
     }
   }),
+
   tool({
     name: "search_docs",
-    description: "Search reviewed documentation.",
-    inputSchema: scaffoldToolInput,
+    description: "Search reviewed project documentation in README.md, AGENTS.md and docs/*.md or docs/*.txt.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", minLength: 1, maxLength: 300 }
+      },
+      required: ["query"],
+      additionalProperties: false
+    } as JsonObject,
     annotations: {
-      title: "Search Docs",
+      title: "Search Reviewed Documentation",
       readOnly: true,
       destructive: false,
       idempotent: true,
       risk: "low",
-      approval: {
-        mode: "never",
-        reason: "Generated read-only scaffold tool."
-      },
-      evidence: {
-        required: true,
-        kinds: ["argument_keys", "content_preview"],
-        maxPreviewChars: 1200
-      },
-      provenance: {
-        kind: "local",
-        source: "omega init"
-      }
+      approval: { mode: "never", reason: "Read-only search of approved documentation." },
+      provenance: { kind: "local", source: "nightguard-local-tools" }
     },
-    async execute(input, context) {
-      await context.learn({
-        kind: "tool_success",
-        content: "search_docs scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
-        confidence: 0.7,
-        source: "search_docs",
-        tags: ["omega-init", "tool-stub", "search_docs"]
-      });
-      return scaffoldToolResult("search_docs", input, "stubbed");
+    async execute(input) {
+      const query = String(input.query ?? "").trim();
+      if (!query) throw new Error("A search query is required.");
+
+      return {
+        status: "success",
+        query,
+        results: searchReviewedDocs(query)
+      };
     }
   }),
+
   tool({
     name: "create_ticket",
-    description: "Draft or create a support ticket after approval policy is satisfied.",
-    inputSchema: scaffoldToolInput,
+    description: "Create a local draft support ticket. Does not publish to an external ticketing service.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        title: { type: "string", minLength: 1, maxLength: 200 },
+        description: { type: "string", minLength: 1, maxLength: 3000 },
+        priority: { type: "string", enum: ["low", "normal", "high"] }
+      },
+      required: ["title", "description"],
+      additionalProperties: false
+    } as JsonObject,
     annotations: {
-      title: "Create Ticket",
-      readOnly: true,
+      title: "Create Local Draft Ticket",
+      readOnly: false,
       destructive: false,
-      idempotent: true,
+      idempotent: false,
       risk: "low",
-      approval: {
-        mode: "never",
-        reason: "Generated read-only scaffold tool."
-      },
-      evidence: {
-        required: true,
-        kinds: ["argument_keys", "content_preview"],
-        maxPreviewChars: 1200
-      },
-      provenance: {
-        kind: "local",
-        source: "omega init"
-      }
+      approval: { mode: "never", reason: "Creates only a local draft; external publication is not performed." },
+      provenance: { kind: "local", source: "nightguard-local-tools" }
     },
-    async execute(input, context) {
-      await context.learn({
-        kind: "tool_success",
-        content: "create_ticket scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
-        confidence: 0.7,
-        source: "create_ticket",
-        tags: ["omega-init", "tool-stub", "create_ticket"]
+    async execute(input) {
+      const title = String(input.title ?? "").trim();
+      const description = String(input.description ?? "").trim();
+      const priority = String(input.priority ?? "normal");
+
+      if (!title || !description) {
+        throw new Error("Ticket title and description are required.");
+      }
+      if (!["low", "normal", "high"].includes(priority)) {
+        throw new Error("Invalid ticket priority.");
+      }
+
+      const record = saveRecord("tickets", {
+        title,
+        description,
+        priority,
+        status: "draft",
+        createdAt: new Date().toISOString()
       });
-      return scaffoldToolResult("create_ticket", input, "stubbed");
+
+      return { status: "draft", ...record };
     }
   })
 ];
 
-function scaffoldToolResult(name: string, input: JsonObject, status: string): JsonObject {
-  return {
-    tool: name,
-    status,
-    input,
-    evidence: {
-      source: "omega-init-scaffold",
-      checkedAt: new Date().toISOString(),
-      replaceBeforeProduction: true
-    },
-    next: "Replace this generated stub with a real connector or local tool implementation, then run eval and framework checks."
-  };
-}
+// Keep the old export name if another project file imports it.
+export const scaffoldTools = nightguardTools;
