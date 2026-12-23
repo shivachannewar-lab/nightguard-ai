@@ -1,16 +1,16 @@
 {
   "project": "nightguard-ai",
-  "scannedAt": "2026-12-23T08:38:55.638Z",
+  "scannedAt": "2026-12-23T12:18:50.745Z",
   "mode": "READ_ONLY",
   "scanner": "NIGHTGUARD_CODE_DETECTIVE_V3",
-  "filesScanned": 24,
+  "filesScanned": 27,
   "filesSkipped": 0,
-  "totalFindings": 42,
+  "totalFindings": 45,
   "severitySummary": {
     "HIGH": 0,
     "MEDIUM": 0,
     "LOW": 0,
-    "INFO": 42
+    "INFO": 45
   },
   "note": "Heuristic findings only. No vulnerability is confirmed automatically.",
   "findings": [
@@ -241,7 +241,34 @@
     },
     {
       "file": "quickstart.ts",
-      "line": 27,
+      "line": 41,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/check-gemini-tool.ts",
+      "line": 52,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/check-guardrail.ts",
+      "line": 11,
+      "issue": "Console logging",
+      "severity": "INFO",
+      "confidence": "HEURISTIC",
+      "explanation": "Informational only; logging is not automatically a defect.",
+      "requiresHumanReview": true
+    },
+    {
+      "file": "scripts/check-guardrail.ts",
+      "line": 12,
       "issue": "Console logging",
       "severity": "INFO",
       "confidence": "HEURISTIC",
