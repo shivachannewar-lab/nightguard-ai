@@ -1,4 +1,4 @@
-import { ChatCompletionsCompatibleProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
+import { ChatCompletionsCompatibleProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec, type GuardrailCheck } from "@future-agi/omega-core";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import agentJson from "./omega.agent.json" with { type: "json" };
@@ -21,7 +21,34 @@ const skills = new SkillRegistry();
 for (const skill of scaffoldSkills) {
   skills.register(skill);
 }
-const runtime = new OmegaRuntime({ providers, tools, skills });
+const approvalGuardrail: GuardrailCheck = {
+  id: "approval-for-external-actions",
+  stages: ["tool_call"],
+  check: ({ tool }) => {
+    const allowedLocalTools = new Set([
+      "approval_request",
+      "search_docs",
+      "create_ticket"
+    ]);
+
+    if (tool?.name && allowedLocalTools.has(tool.name)) {
+      return { action: "pass" };
+    }
+
+    return {
+      action: "block",
+      reason: `Unapproved tool call: ${tool?.name ?? "unknown"}`,
+      message: "This tool is not enabled. Obtain human review before enabling external actions."
+    };
+  }
+};
+
+const runtime = new OmegaRuntime({
+  providers,
+  tools,
+  skills,
+  guardrailChecks: [approvalGuardrail]
+});
 
 const output = await runtime.run(agent, {
   input: "Reply with exactly NIGHTGUARD_GEMINI_LIVE_OK",

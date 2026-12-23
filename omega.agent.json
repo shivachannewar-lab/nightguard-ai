@@ -79,8 +79,8 @@
     },
     {
       "id": "approval-for-external-actions",
-      "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
-      "severity": "warn"
+      "description": "Block unapproved tool calls and external side effects.",
+      "severity": "block"
     }
   ],
   "metadata": {
