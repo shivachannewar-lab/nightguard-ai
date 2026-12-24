@@ -128,7 +128,4 @@ async function main() {
 main().catch(error => {
   console.error("Quality Agent failed:", error.message);
   process.exitCode = 1;
-});	
-
-0
-
+});

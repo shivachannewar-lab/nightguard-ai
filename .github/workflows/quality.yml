@@ -21,7 +21,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
 
       - name: Check agent syntax
@@ -32,13 +32,13 @@ jobs:
           node --check scripts/code-detective.mjs
 
       - name: Validate Omega agent
-        run: npx --yes @future-agi/omega@1.9.0 validate --spec omega.agent.json --json
+        run: npm run validate
 
       - name: Validate Omega workflow
-        run: npx --yes @future-agi/omega@1.9.0 workflow validate omega.workflow.json --json
+        run: npm run validate:workflow
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:

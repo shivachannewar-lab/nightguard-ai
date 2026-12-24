@@ -60,5 +60,4 @@ main().catch(error => {
   console.error("Fix Agent failed:", error.message);
   process.exitCode = 1;
 });
-0
 
