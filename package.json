@@ -10,12 +10,14 @@
     "framework": "omega framework check .omega/framework/nightguard-ai/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "prepack": "npm run check:scaffold",
-    "detective": "node scripts/code-detective.mjs"
+    "detective": "node scripts/code-detective.mjs",
+    "validate:workflow": "omega workflow validate omega.workflow.json --json"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.8.3"
   },
   "devDependencies": {
+    "@future-agi/omega": "1.9.0",
     "@types/node": "^22.15.21",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
