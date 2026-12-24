@@ -101,6 +101,6 @@ async function loadReport() {
 }
 
 $("refreshButton").addEventListener("click", loadReport);
-loadReport();
-setInterval(loadReport, 30000);
+loadReport().catch(console.error);
+setInterval(() => loadReport().catch(console.error), 30000);
 console.log("NIGHTGUARD AI: Automatic report refresh enabled.");

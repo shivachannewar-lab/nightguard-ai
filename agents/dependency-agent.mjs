@@ -1,8 +1,10 @@
+import path from "node:path";
 import fs from "node:fs/promises";
 import { spawn } from "node:child_process";
 
 const REPORT = "dependency-report.json";
 const TIMEOUT_MS = 90000;
+const NPM_CLI = path.resolve(path.dirname(process.execPath), "../lib/node_modules/npm/bin/npm-cli.js");
 
 function runNpm(args) {
   return new Promise(resolve => {
@@ -10,7 +12,7 @@ function runNpm(args) {
     let stderr = "";
     let settled = false;
 
-    const child = spawn("npm", args, {
+    const child = spawn(process.execPath, [NPM_CLI, ...args], {
       cwd: process.cwd(),
       shell: false,
       stdio: ["ignore", "pipe", "pipe"]
